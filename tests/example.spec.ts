@@ -1,6 +1,6 @@
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
-test("loads the local testing site", async ({ page }) => {
+test("@smoke @ui loads the local testing site", async ({ page }) => {
   const response = await page.goto("/");
 
   expect(
