@@ -3,9 +3,13 @@ import { test, expect } from "@playwright/test";
 test("loads the local testing site", async ({ page }) => {
   const response = await page.goto("/");
 
-  expect(response?.ok()).toBe(true);
+  expect(
+    response?.status(),
+    "the test site must answer on the configured baseURL",
+  ).toBe(200);
   await expect(page).toHaveTitle("Rolnopol ATF");
-  await expect(
-    page.getByRole("heading", { name: "Rolnopol ATF" }),
-  ).toBeVisible();
+
+  const heading = page.getByRole("heading", { level: 1 });
+  await expect(heading).toBeVisible();
+  await expect(heading).toHaveText("Rolnopol ATF");
 });

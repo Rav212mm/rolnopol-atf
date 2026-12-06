@@ -1,5 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// Single source of truth: the same host/port is used by server.js and the tests.
+const host = process.env.HOST ?? 'localhost';
+const port = Number(process.env.PORT ?? 3100);
+const baseURL = process.env.BASE_URL ?? `http://${host}:${port}`;
+
 export default defineConfig({
   testDir: './tests',
   timeout: 10 * 1000,
@@ -7,14 +12,16 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
-  reporter: [['html',{open: 'never'}]],
+  reporter: [['html', { open: 'never' }]],
   webServer: {
     command: 'node server.js',
-    url: 'http://localhost:3000',
+    url: baseURL,
+    env: { HOST: host, PORT: String(port) },
     reuseExistingServer: !process.env.CI,
+    timeout: 10 * 1000,
   },
   use: {
-    'baseURL': 'http://localhost:3000',
+    baseURL,
     trace: 'on',
   },
 
@@ -22,6 +29,6 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
-    }
+    },
   ],
 });

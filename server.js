@@ -1,6 +1,7 @@
 const http = require('http');
 
-const port = 3000;
+const host = process.env.HOST ?? 'localhost';
+const port = Number(process.env.PORT ?? 3100);
 
 const html = `<!doctype html>
 <html lang="en">
@@ -14,8 +15,11 @@ const html = `<!doctype html>
   </body>
 </html>`;
 
-http.createServer((request, response) => {
-  if (request.url === '/') {
+const server = http.createServer((request, response) => {
+  // Ignore query string / hash so "/?x=1" still serves the test page.
+  const pathname = (request.url ?? '/').split('?')[0].split('#')[0];
+
+  if (pathname === '/' || pathname === '/index.html') {
     response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     response.end(html);
     return;
@@ -23,6 +27,18 @@ http.createServer((request, response) => {
 
   response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
   response.end('Not found');
-}).listen(port, 'localhost', () => {
-  console.log(`Testing site available at http://localhost:${port}`);
+});
+
+server.on('error', (error) => {
+  if (error.code === 'EADDRINUSE') {
+    console.error(
+      `Port ${port} is already in use. Stop the other process or pick another port, e.g. PORT=3200 npm start.`
+    );
+    process.exit(1);
+  }
+  throw error;
+});
+
+server.listen(port, host, () => {
+  console.log(`Testing site available at http://${host}:${port}`);
 });
