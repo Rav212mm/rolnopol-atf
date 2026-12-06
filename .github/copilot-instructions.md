@@ -130,3 +130,37 @@ Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
 
 Add the `Co-authored-by` trailer for Copilot at the end of the commit message,
 unless the user explicitly asks to omit it.
+
+## Writing Tests — Test Plan Traceability
+
+Every test MUST be traceable to an entry in [TEST_PLAN.md](../TEST_PLAN.md).
+
+### Rules
+
+1. **Reference the plan ID.** When creating or modifying a test, include the
+   corresponding test plan ID as a `#sym:` tag in the test title, using the
+   exact ID from the `ID` column of the relevant table in `TEST_PLAN.md`
+   (e.g. `AUTH-02`, `MKT-03`, `SUR-04`).
+2. **Keep tags in the title.** Tags live in the Playwright test title so that
+   `--grep` selection works; the `#sym:` tag goes together with the module and
+   type tags:
+
+   ```ts
+   test("#sym:AUTH-02 @auth @smoke @ui login with valid credentials", async ({ page }) => {
+     // ...
+   });
+   ```
+
+3. **Use the documented tags.** Module and type tags MUST come from the
+   **Tags** section of `TEST_PLAN.md` (`@auth`, `@smoke`, `@negative`, etc.).
+   Do not invent new tags without updating the plan first.
+4. **Keep the reference updated.** When a test's scope, expected result, or
+   coverage changes, update both the test and its row in `TEST_PLAN.md` in the
+   same change. If a test no longer matches its plan entry, fix the mismatch
+   instead of leaving it stale.
+5. **New tests need a plan entry.** Before writing a test that has no matching
+   ID in `TEST_PLAN.md`, add a new row (with a new unique ID following the
+   existing `XXX-NN` convention) to the appropriate section of the plan.
+6. **Tests without a plan entry.** A test that intentionally covers behavior
+   outside the plan (e.g. a generic site-load check) MUST still carry its
+   module/type tags, but MAY omit the `#sym:` tag.
