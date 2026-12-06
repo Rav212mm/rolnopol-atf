@@ -1,7 +1,7 @@
 const http = require('http');
 
 const host = process.env.HOST ?? 'localhost';
-const port = Number(process.env.PORT ?? 3100);
+const port = Number(process.env.PORT ?? 3000);
 
 const page = (title, heading) => `<!doctype html>
 <html lang="en">
