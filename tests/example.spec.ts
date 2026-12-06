@@ -1,0 +1,15 @@
+import { expect, test } from "@playwright/test";
+
+test("@smoke @ui loads the local testing site", async ({ page }) => {
+  const response = await page.goto("/");
+
+  expect(
+    response?.status(),
+    "the test site must answer on the configured baseURL",
+  ).toBe(200);
+  await expect(page).toHaveTitle("Rolnopol");
+
+  const title = page.locator("#home-legacy-header .main-title");
+  await expect(title).toBeVisible();
+  await expect(title).toHaveText("Rolnopol");
+});
