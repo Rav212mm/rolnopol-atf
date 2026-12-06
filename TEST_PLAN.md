@@ -12,7 +12,7 @@ Source: `http://localhost:3000/docs.html` (`GET /api/v1/documentation`).
 
 Tags are Playwright annotations (`@tag`) used to select tests via `--grep`:
 
-- **Module tags:** `@auth` `@farm` `@marketplace` `@finance` `@alerts` `@contact` `@map` `@survival` `@synthetic` `@webmcp` `@rbac`
+- **Module tags:** `@auth` `@farm` `@marketplace` `@finance` `@alerts` `@contact` `@map` `@survival` `@synthetic` `@webmcp` `@rbac` `@docs`
 - **Type tags:** `@smoke` (critical happy path), `@negative` (error/edge cases), `@security` (auth, access control, abuse), `@flags` (requires feature flags set), `@api` (API-level checks), `@ui` (browser UI checks)
 - **Traceability tag:** `#sym:<ID>` links a test to its row in this plan (e.g. `#sym:AUTH-02`). Every test covering a plan entry MUST carry it in the test title; keep it in sync with the table below. See `.github/copilot-instructions.md` → "Writing Tests — Test Plan Traceability".
 
@@ -29,8 +29,8 @@ npx playwright test --grep "@flags" --grep-invert "@negative"
 
 | ID | Test | Expected | Tags |
 | --- | --- | --- | --- |
-| AUTH-01 | Register (unique email) | Account created, auto-login, redirect to dashboard | `@auth` `@smoke` `@ui` |
-| AUTH-02 | Login (valid credentials) | Cookies `rolnopolToken` + `rolnopolLoginTime`, redirect to `/profile.html` | `@auth` `@smoke` `@ui` |
+| AUTH-01 | Register (unique email) | Unique heading "Create Your User Account"; required email/password and optional display-name fields have correct types and accessible labels; enabled submit control and correct login-link destination; account created, auto-login, redirect to dashboard | `@auth` `@smoke` `@ui` |
+| AUTH-02 | Login (valid credentials) | Unique heading "Login to Your User Account"; required email/password fields have correct types and accessible labels; enabled submit control and correct register-link destination; cookies `rolnopolToken` + `rolnopolLoginTime`, redirect to `/profile.html` | `@auth` `@smoke` `@ui` |
 | AUTH-03 | Login (wrong password) | 401 "Invalid credentials" | `@auth` `@negative` `@api` |
 | AUTH-04 | Register (existing email) | 409 "User with this email already exists" | `@auth` `@negative` `@api` |
 | AUTH-05 | Register (invalid data) | 400 "Validation failed: ..." | `@auth` `@negative` `@api` |
@@ -132,6 +132,13 @@ npx playwright test --grep "@flags" --grep-invert "@negative"
 | --- | --- | --- | --- |
 | RBAC-01 | Farmer → admin pages/endpoints | Access denied | `@rbac` `@security` `@negative` `@api` |
 | RBAC-02 | Data isolation | User sees only own data | `@rbac` `@security` `@api` |
+
+## Documentation pages
+
+| ID | Test | Expected | Tags |
+| --- | --- | --- | --- |
+| DOC-01 | `/docs.html` loads | 200, title "Documentation - Rolnopol", H1 heading visible, no console errors | `@docs` `@smoke` `@ui` |
+| DOC-02 | `/swagger.html` loads | 200, title "Rolnopol - Swagger", Swagger UI iframe visible, no console errors | `@docs` `@smoke` `@ui` |
 
 ## Criteria
 
