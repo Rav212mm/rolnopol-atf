@@ -29,8 +29,8 @@ npx playwright test --grep "@flags" --grep-invert "@negative"
 
 | ID | Test | Expected | Tags |
 | --- | --- | --- | --- |
-| AUTH-01 | Register (unique email) | Account created, auto-login, redirect to dashboard | `@auth` `@smoke` `@ui` |
-| AUTH-02 | Login (valid credentials) | Cookies `rolnopolToken` + `rolnopolLoginTime`, redirect to `/profile.html` | `@auth` `@smoke` `@ui` |
+| AUTH-01 | Register (unique email) | Unique heading "Create Your User Account"; required email/password and optional display-name fields have correct types and accessible labels; enabled submit control and correct login-link destination; account created, auto-login, redirect to dashboard | `@auth` `@smoke` `@ui` |
+| AUTH-02 | Login (valid credentials) | Unique heading "Login to Your User Account"; required email/password fields have correct types and accessible labels; enabled submit control and correct register-link destination; cookies `rolnopolToken` + `rolnopolLoginTime`, redirect to `/profile.html` | `@auth` `@smoke` `@ui` |
 | AUTH-03 | Login (wrong password) | 401 "Invalid credentials" | `@auth` `@negative` `@api` |
 | AUTH-04 | Register (existing email) | 409 "User with this email already exists" | `@auth` `@negative` `@api` |
 | AUTH-05 | Register (invalid data) | 400 "Validation failed: ..." | `@auth` `@negative` `@api` |
