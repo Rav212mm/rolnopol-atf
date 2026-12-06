@@ -12,7 +12,7 @@ Source: `http://localhost:3000/docs.html` (`GET /api/v1/documentation`).
 
 Tags are Playwright annotations (`@tag`) used to select tests via `--grep`:
 
-- **Module tags:** `@auth` `@farm` `@marketplace` `@finance` `@alerts` `@contact` `@map` `@survival` `@synthetic` `@webmcp` `@rbac`
+- **Module tags:** `@auth` `@farm` `@marketplace` `@finance` `@alerts` `@contact` `@map` `@survival` `@synthetic` `@webmcp` `@rbac` `@docs`
 - **Type tags:** `@smoke` (critical happy path), `@negative` (error/edge cases), `@security` (auth, access control, abuse), `@flags` (requires feature flags set), `@api` (API-level checks), `@ui` (browser UI checks)
 - **Traceability tag:** `#sym:<ID>` links a test to its row in this plan (e.g. `#sym:AUTH-02`). Every test covering a plan entry MUST carry it in the test title; keep it in sync with the table below. See `.github/copilot-instructions.md` → "Writing Tests — Test Plan Traceability".
 
@@ -132,6 +132,13 @@ npx playwright test --grep "@flags" --grep-invert "@negative"
 | --- | --- | --- | --- |
 | RBAC-01 | Farmer → admin pages/endpoints | Access denied | `@rbac` `@security` `@negative` `@api` |
 | RBAC-02 | Data isolation | User sees only own data | `@rbac` `@security` `@api` |
+
+## Documentation pages
+
+| ID | Test | Expected | Tags |
+| --- | --- | --- | --- |
+| DOC-01 | `/docs.html` loads | 200, title "Documentation - Rolnopol", H1 heading visible, no console errors | `@docs` `@smoke` `@ui` |
+| DOC-02 | `/swagger.html` loads | 200, title "Rolnopol - Swagger", Swagger UI iframe visible, no console errors | `@docs` `@smoke` `@ui` |
 
 ## Criteria
 
