@@ -3,23 +3,31 @@ const http = require('http');
 const host = process.env.HOST ?? 'localhost';
 const port = Number(process.env.PORT ?? 3100);
 
-const html = `<!doctype html>
+const page = (title, heading) => `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Rolnopol ATF</title>
+    <title>${title}</title>
   </head>
   <body>
-    <h1>Rolnopol ATF</h1>
+    <h1>${heading}</h1>
   </body>
 </html>`;
+
+const pages = {
+  '/': page('Rolnopol ATF', 'Rolnopol ATF'),
+  '/index.html': page('Rolnopol ATF', 'Rolnopol ATF'),
+  '/login.html': page('Rolnopol ATF — Login', 'Login'),
+  '/register.html': page('Rolnopol ATF — Register', 'Register'),
+};
 
 const server = http.createServer((request, response) => {
   // Ignore query string / hash so "/?x=1" still serves the test page.
   const pathname = (request.url ?? '/').split('?')[0].split('#')[0];
 
-  if (pathname === '/' || pathname === '/index.html') {
+  const html = pages[pathname];
+  if (html) {
     response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     response.end(html);
     return;

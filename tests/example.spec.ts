@@ -7,9 +7,9 @@ test("@smoke @ui loads the local testing site", async ({ page }) => {
     response?.status(),
     "the test site must answer on the configured baseURL",
   ).toBe(200);
-  await expect(page).toHaveTitle("Rolnopol ATF");
+  await expect(page).toHaveTitle("Rolnopol");
 
-  const heading = page.getByRole("heading", { level: 1 });
-  await expect(heading).toBeVisible();
-  await expect(heading).toHaveText("Rolnopol ATF");
+  const title = page.locator("#home-legacy-header .main-title");
+  await expect(title).toBeVisible();
+  await expect(title).toHaveText("Rolnopol");
 });
