@@ -1,5 +1,13 @@
 # Copilot Instructions
 
+## Coding Standards
+
+Before writing or reviewing code, read and follow the rules in
+[CODING_STANDARDS.md](../CODING_STANDARDS.md). That file is the source of truth
+for code-level patterns (e.g. Page Object usage, assertion placement). The
+rules below cover additional concerns (commits, test traceability, test
+structure) that complement those standards.
+
 ## Committing Changes — Conventional Commits
 
 Every commit in this repository MUST follow the

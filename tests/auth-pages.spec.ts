@@ -1,19 +1,20 @@
 import { expect, test } from "@playwright/test";
-import { RegisterPage } from "./pages/register.page";
+import { RegisterPage } from "../src/pages/register.page";
+import { uniqueEmail } from "../src/helpers/testDataHelpers";
 
 test("#sym:AUTH-10 @auth @smoke @ui @registration register with unique email and redirect to login", async ({
   page,
 }) => {
   // Arrange
   const registerPage = new RegisterPage(page);
-  const uniqueEmail = `test_${Date.now()}@example.com`;
+  const email = uniqueEmail();
   const displayName = "Test User";
   const password = "TestPass123!";
 
   await registerPage.goto();
 
   // Act
-  await registerPage.register(uniqueEmail, displayName, password);
+  await registerPage.register(email, password, displayName);
 
   // Assert
   const banner = registerPage.successBanner;
