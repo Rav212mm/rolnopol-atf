@@ -46,7 +46,9 @@ test("#sym:AUTH-12 @auth @negative @ui @registration reject malformed email and 
       (input) => input instanceof HTMLInputElement && input.checkValidity(),
     ),
   ).toBe(false);
-  await expect(registerPage.emailErrorAlert).toBeVisible();
+  await expect(
+    registerPage.errorAlert.filter({ hasText: "Please enter a valid email address" }),
+  ).toBeVisible();
 });
 
 test("#sym:AUTH-02 @auth @smoke @ui login page is visible and loaded", async ({
