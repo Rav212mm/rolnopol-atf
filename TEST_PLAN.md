@@ -38,6 +38,7 @@ npx playwright test --grep "@flags" --grep-invert "@negative"
 | AUTH-07 | Logout | Cookies cleared, session invalidated | `@auth` `@smoke` `@ui` |
 | AUTH-08 | Session | Expiration: user 24 h, admin 1 h | `@auth` `@security` |
 | AUTH-09 | Login rate limit | Throttled after repeated failed attempts | `@auth` `@negative` `@security` |
+| AUTH-10 | Register (happy path, unique email) | Fill form with unique email, display name, password; submit; "Registration successful!" notification visible; redirect to `/login.html` | `@auth` `@smoke` `@ui` `@registration` |
 
 ## Farm
 

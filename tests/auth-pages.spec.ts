@@ -1,5 +1,29 @@
 import { expect, test } from "@playwright/test";
 
+test("#sym:AUTH-10 @auth @smoke @ui @registration register with unique email and redirect to login", async ({
+  page,
+}) => {
+  // Arrange
+  const uniqueEmail = `test_${Date.now()}@example.com`;
+  const displayName = "Test User";
+  const password = "TestPass123!";
+
+  await page.goto("/register.html");
+
+  // Act
+  await page.getByTestId("email-input").fill(uniqueEmail);
+  await page.getByTestId("display-name-input").fill(displayName);
+  await page.getByTestId("password-input").fill(password);
+  await page.getByTestId("register-submit-btn").click();
+
+  // Assert
+  const banner = page.getByRole("alert");
+  await expect(banner).toBeVisible();
+  await expect(banner.getByText("Success", { exact: true })).toBeVisible();
+  await expect(banner.getByText("Registration successful!")).toBeVisible();
+  await expect(page).toHaveURL(/\/login\.html$/);
+});
+
 test("#sym:AUTH-02 @auth @smoke @ui login page is visible and loaded", async ({
   page,
 }) => {

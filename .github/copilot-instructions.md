@@ -164,3 +164,12 @@ Every test MUST be traceable to an entry in [TEST_PLAN.md](../TEST_PLAN.md).
 6. **Tests without a plan entry.** A test that intentionally covers behavior
    outside the plan (e.g. a generic site-load check) MUST still carry its
    module/type tags, but MAY omit the `#sym:` tag.
+
+## Writing Tests — Arrange-Act-Assert Pattern
+
+Every test MUST follow the **Arrange-Act-Assert** (AAA) pattern with
+`// Arrange`, `// Act`, `// Assert` comments marking each phase.
+
+- **Arrange** — preconditions: test data, navigation, mocks. No assertions.
+- **Act** — the action under test (click, fill, API call). One logical action per test.
+- **Assert** — all `expect()` calls. Group related assertions together.
