@@ -1,7 +1,10 @@
 import { Locator, Page } from "@playwright/test";
+import { PAGE_URLS, PageUrl } from "../constants/pageUrls";
+import { BasePage } from "./BasePage";
 
-export class RegisterPage {
-  readonly page: Page;
+export class RegisterPage extends BasePage {
+  protected readonly url: PageUrl = PAGE_URLS.REGISTER;
+
   readonly container: Locator;
   readonly form: Locator;
   readonly emailInput: Locator;
@@ -12,7 +15,7 @@ export class RegisterPage {
   readonly successBanner: Locator;
 
   constructor(page: Page) {
-    this.page = page;
+    super(page);
     this.container = page.getByTestId("register-container");
     this.form = page.getByTestId("register-form");
     this.emailInput = page.getByTestId("email-input");
@@ -21,10 +24,6 @@ export class RegisterPage {
     this.registerSubmitBtn = page.getByTestId("register-submit-btn");
     this.loginLink = page.getByTestId("login-link");
     this.successBanner = page.getByRole("alert");
-  }
-
-  async goto() {
-    await this.page.goto("/register.html");
   }
 
   async register(email: string, password: string, displayName?: string) {

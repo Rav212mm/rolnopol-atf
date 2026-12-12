@@ -1,7 +1,10 @@
 import { Locator, Page } from "@playwright/test";
+import { PAGE_URLS, PageUrl } from "../constants/pageUrls";
+import { BasePage } from "./BasePage";
 
-export class HomePage {
-  readonly page: Page;
+export class HomePage extends BasePage {
+  protected readonly url: PageUrl = PAGE_URLS.HOME;
+
   readonly heading: Locator;
   readonly tagline: Locator;
   readonly startFreeBtn: Locator;
@@ -13,7 +16,7 @@ export class HomePage {
   readonly statAnimals: Locator;
 
   constructor(page: Page) {
-    this.page = page;
+    super(page);
     this.heading = page.getByRole("heading", { level: 1 }).first();
     this.tagline = page.locator(".home-modern-header__tagline");
     // Scope CTA links to the hero actions block; the page also contains a
@@ -29,9 +32,5 @@ export class HomePage {
     this.statArea = page.locator("#stat-area, #modern-stat-area, #instrumentality-stat-area");
     this.statStaff = page.locator("#stat-staff, #modern-stat-staff, #instrumentality-stat-staff");
     this.statAnimals = page.locator("#stat-animals, #modern-stat-animals, #instrumentality-stat-animals");
-  }
-
-  async goto() {
-    await this.page.goto("/");
   }
 }

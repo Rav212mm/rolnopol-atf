@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { LoginPage } from "../src/pages/login.page";
-import { RegisterPage } from "../src/pages/register.page";
+import { LoginPage } from "../src/pages/LoginPage";
+import { RegisterPage } from "../src/pages/RegisterPage";
 import { uniqueEmail } from "../src/helpers/testDataHelpers";
 
 test("#sym:AUTH-10 @auth @smoke @ui @registration register with unique email and redirect to login", async ({
