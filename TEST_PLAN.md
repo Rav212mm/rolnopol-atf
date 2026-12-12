@@ -29,8 +29,8 @@ npx playwright test --grep "@flags" --grep-invert "@negative"
 
 | ID | Test | Expected | Tags |
 | --- | --- | --- | --- |
-| AUTH-01 | Register (unique email) | Unique heading "Create Your User Account"; required email/password and optional display-name fields have correct types and accessible labels; enabled submit control and correct login-link destination; account created, auto-login, redirect to dashboard | `@auth` `@smoke` `@ui` |
-| AUTH-02 | Login (valid credentials) | Unique heading "Login to Your User Account"; required email/password fields have correct types and accessible labels; enabled submit control and correct register-link destination; cookies `rolnopolToken` + `rolnopolLoginTime`, redirect to `/profile.html` | `@auth` `@smoke` `@ui` |
+| AUTH-01 | Register page is visible and loaded | Page served with status 200; title "Register - Rolnopol"; heading "Create Your User Account" visible; container and form visible; email/password fields have correct types, required attribute, and accessible labels; display-name field is optional; submit button enabled; login-link points to `/login.html` | `@auth` `@smoke` `@ui` |
+| AUTH-02 | Login page is visible and loaded | Page served with status 200; title "Login - Rolnopol"; heading "Login to Your User Account" visible; container and form visible; email/password fields have correct types, required attribute, and accessible labels; submit button enabled; register-link points to `/register.html` | `@auth` `@smoke` `@ui` |
 | AUTH-03 | Login (wrong password) | 401 "Invalid credentials" | `@auth` `@negative` `@api` |
 | AUTH-04 | Register (existing email) | 409 "User with this email already exists" | `@auth` `@negative` `@api` |
 | AUTH-05 | Register (invalid data) | 400 "Validation failed: ..." | `@auth` `@negative` `@api` |

@@ -19,11 +19,59 @@ const page = (title, heading) => `<!doctype html>
   </body>
 </html>`;
 
+const loginPage = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login - Rolnopol</title>
+  </head>
+  <body>
+    <h1>Login</h1>
+    <div data-testid="login-container">
+      <h2>Login to Your User Account</h2>
+      <form data-testid="login-form">
+        <label for="email">Email</label>
+        <input type="email" id="email" data-testid="email-input" required placeholder="Enter your email">
+        <label for="password">Password</label>
+        <input type="password" id="password" data-testid="password-input" required placeholder="Enter your password">
+        <button type="submit" data-testid="login-submit-btn">Login</button>
+      </form>
+      <p>Don't have an account? <a href="/register.html" data-testid="register-link">Register here</a></p>
+    </div>
+  </body>
+</html>`;
+
+const registerPage = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register - Rolnopol</title>
+  </head>
+  <body>
+    <h1>Register</h1>
+    <div data-testid="register-container">
+      <h2>Create Your User Account</h2>
+      <form data-testid="register-form">
+        <label for="email">Email</label>
+        <input type="email" id="email" data-testid="email-input" required placeholder="Enter your email (e.g., john@example.com)">
+        <label for="displayName">Display Name (optional)</label>
+        <input type="text" id="displayName" data-testid="display-name-input" placeholder="Enter your display name (e.g., John Doe)">
+        <label for="password">Password</label>
+        <input type="password" id="password" data-testid="password-input" required placeholder="Enter your password">
+        <button type="submit" data-testid="register-submit-btn">Create Account</button>
+      </form>
+      <p>Already have an account? <a href="/login.html" data-testid="login-link">Login here</a></p>
+    </div>
+  </body>
+</html>`;
+
 const pages = {
   '/': page('Rolnopol ATF', 'Rolnopol ATF'),
   '/index.html': page('Rolnopol ATF', 'Rolnopol ATF'),
-  '/login.html': page('Rolnopol ATF — Login', 'Login'),
-  '/register.html': page('Rolnopol ATF — Register', 'Register'),
+  '/login.html': loginPage,
+  '/register.html': registerPage,
 };
 
 const server = http.createServer((request, response) => {

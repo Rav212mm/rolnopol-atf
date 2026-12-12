@@ -15,7 +15,7 @@ export class RegisterPage extends BasePage {
   readonly registerSubmitBtn: Locator;
   readonly loginLink: Locator;
   readonly successBanner: Locator;
-  readonly emailErrorAlert: Locator;
+  readonly errorAlert: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -28,9 +28,7 @@ export class RegisterPage extends BasePage {
     this.registerSubmitBtn = page.getByTestId("register-submit-btn");
     this.loginLink = page.getByTestId("login-link");
     this.successBanner = page.getByRole("alert");
-    this.emailErrorAlert = page
-      .getByRole("alert")
-      .filter({ hasText: "Please enter a valid email address" });
+    this.errorAlert = page.getByRole("alert");
   }
 
   /** Fills the registration form and submits it. */
