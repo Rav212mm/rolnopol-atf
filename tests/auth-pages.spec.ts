@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { LoginPage } from "../src/pages/login.page";
 import { RegisterPage } from "../src/pages/register.page";
 import { uniqueEmail } from "../src/helpers/testDataHelpers";
 
@@ -27,8 +28,13 @@ test("#sym:AUTH-10 @auth @smoke @ui @registration register with unique email and
 test("#sym:AUTH-02 @auth @smoke @ui login page is visible and loaded", async ({
   page,
 }) => {
+  // Arrange
+  const loginPage = new LoginPage(page);
+
+  // Act
   const response = await page.goto("/login.html");
 
+  // Assert
   expect(
     response?.status(),
     "the login page must be served",
@@ -38,32 +44,34 @@ test("#sym:AUTH-02 @auth @smoke @ui login page is visible and loaded", async ({
     page.getByRole("heading", { name: "Login to Your User Account" }),
   ).toBeVisible();
 
-  await expect(page.getByTestId("login-container")).toBeVisible();
-  await expect(page.getByTestId("login-form")).toBeVisible();
-  const emailInput = page.getByTestId("email-input");
-  await expect(emailInput).toBeVisible();
-  await expect(emailInput).toHaveAttribute("type", "email");
-  await expect(emailInput).toHaveJSProperty("required", true);
-  await expect(emailInput).toHaveAccessibleName("Email");
+  await expect(loginPage.container).toBeVisible();
+  await expect(loginPage.form).toBeVisible();
+  await expect(loginPage.emailInput).toBeVisible();
+  await expect(loginPage.emailInput).toHaveAttribute("type", "email");
+  await expect(loginPage.emailInput).toHaveJSProperty("required", true);
+  await expect(loginPage.emailInput).toHaveAccessibleName("Email");
 
-  const passwordInput = page.getByTestId("password-input");
-  await expect(passwordInput).toBeVisible();
-  await expect(passwordInput).toHaveAttribute("type", "password");
-  await expect(passwordInput).toHaveJSProperty("required", true);
-  await expect(passwordInput).toHaveAccessibleName("Password");
+  await expect(loginPage.passwordInput).toBeVisible();
+  await expect(loginPage.passwordInput).toHaveAttribute("type", "password");
+  await expect(loginPage.passwordInput).toHaveJSProperty("required", true);
+  await expect(loginPage.passwordInput).toHaveAccessibleName("Password");
 
-  await expect(page.getByTestId("login-submit-btn")).toBeVisible();
-  await expect(page.getByTestId("login-submit-btn")).toBeEnabled();
-  const registerLink = page.getByTestId("register-link");
-  await expect(registerLink).toBeVisible();
-  await expect(registerLink).toHaveAttribute("href", "/register.html");
+  await expect(loginPage.submitBtn).toBeVisible();
+  await expect(loginPage.submitBtn).toBeEnabled();
+  await expect(loginPage.registerLink).toBeVisible();
+  await expect(loginPage.registerLink).toHaveAttribute("href", "/register.html");
 });
 
 test("#sym:AUTH-01 @auth @smoke @ui register page is visible and loaded", async ({
   page,
 }) => {
+  // Arrange
+  const registerPage = new RegisterPage(page);
+
+  // Act
   const response = await page.goto("/register.html");
 
+  // Assert
   expect(
     response?.status(),
     "the register page must be served",
@@ -73,29 +81,25 @@ test("#sym:AUTH-01 @auth @smoke @ui register page is visible and loaded", async 
     page.getByRole("heading", { name: "Create Your User Account" }),
   ).toBeVisible();
 
-  await expect(page.getByTestId("register-container")).toBeVisible();
-  await expect(page.getByTestId("register-form")).toBeVisible();
-  const emailInput = page.getByTestId("email-input");
-  await expect(emailInput).toBeVisible();
-  await expect(emailInput).toHaveAttribute("type", "email");
-  await expect(emailInput).toHaveJSProperty("required", true);
-  await expect(emailInput).toHaveAccessibleName("Email");
+  await expect(registerPage.container).toBeVisible();
+  await expect(registerPage.form).toBeVisible();
+  await expect(registerPage.emailInput).toBeVisible();
+  await expect(registerPage.emailInput).toHaveAttribute("type", "email");
+  await expect(registerPage.emailInput).toHaveJSProperty("required", true);
+  await expect(registerPage.emailInput).toHaveAccessibleName("Email");
 
-  const displayNameInput = page.getByTestId("display-name-input");
-  await expect(displayNameInput).toBeVisible();
-  await expect(displayNameInput).toHaveAttribute("type", "text");
-  await expect(displayNameInput).toHaveJSProperty("required", false);
-  await expect(displayNameInput).toHaveAccessibleName("Display Name (optional)");
+  await expect(registerPage.displayNameInput).toBeVisible();
+  await expect(registerPage.displayNameInput).toHaveAttribute("type", "text");
+  await expect(registerPage.displayNameInput).toHaveJSProperty("required", false);
+  await expect(registerPage.displayNameInput).toHaveAccessibleName("Display Name (optional)");
 
-  const passwordInput = page.getByTestId("password-input");
-  await expect(passwordInput).toBeVisible();
-  await expect(passwordInput).toHaveAttribute("type", "password");
-  await expect(passwordInput).toHaveJSProperty("required", true);
-  await expect(passwordInput).toHaveAccessibleName("Password");
+  await expect(registerPage.passwordInput).toBeVisible();
+  await expect(registerPage.passwordInput).toHaveAttribute("type", "password");
+  await expect(registerPage.passwordInput).toHaveJSProperty("required", true);
+  await expect(registerPage.passwordInput).toHaveAccessibleName("Password");
 
-  await expect(page.getByTestId("register-submit-btn")).toBeVisible();
-  await expect(page.getByTestId("register-submit-btn")).toBeEnabled();
-  const loginLink = page.getByTestId("login-link");
-  await expect(loginLink).toBeVisible();
-  await expect(loginLink).toHaveAttribute("href", "/login.html");
+  await expect(registerPage.registerSubmitBtn).toBeVisible();
+  await expect(registerPage.registerSubmitBtn).toBeEnabled();
+  await expect(registerPage.loginLink).toBeVisible();
+  await expect(registerPage.loginLink).toHaveAttribute("href", "/login.html");
 });

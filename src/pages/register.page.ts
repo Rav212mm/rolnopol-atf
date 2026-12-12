@@ -2,18 +2,24 @@ import { Locator, Page } from "@playwright/test";
 
 export class RegisterPage {
   readonly page: Page;
+  readonly container: Locator;
+  readonly form: Locator;
   readonly emailInput: Locator;
   readonly displayNameInput: Locator;
   readonly passwordInput: Locator;
   readonly registerSubmitBtn: Locator;
+  readonly loginLink: Locator;
   readonly successBanner: Locator;
 
   constructor(page: Page) {
     this.page = page;
+    this.container = page.getByTestId("register-container");
+    this.form = page.getByTestId("register-form");
     this.emailInput = page.getByTestId("email-input");
     this.displayNameInput = page.getByTestId("display-name-input");
     this.passwordInput = page.getByTestId("password-input");
     this.registerSubmitBtn = page.getByTestId("register-submit-btn");
+    this.loginLink = page.getByTestId("login-link");
     this.successBanner = page.getByRole("alert");
   }
 
