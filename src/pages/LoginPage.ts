@@ -13,6 +13,7 @@ export class LoginPage extends BasePage {
   readonly passwordInput: Locator;
   readonly submitBtn: Locator;
   readonly registerLink: Locator;
+  readonly errorAlert: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -23,5 +24,13 @@ export class LoginPage extends BasePage {
     this.passwordInput = page.getByTestId("password-input");
     this.submitBtn = page.getByTestId("login-submit-btn");
     this.registerLink = page.getByTestId("register-link");
+    this.errorAlert = page.getByRole("alert");
+  }
+
+  /** Fills the login form and submits it. */
+  async login(email: string, password: string) {
+    await this.emailInput.fill(email);
+    await this.passwordInput.fill(password);
+    await this.submitBtn.click();
   }
 }
