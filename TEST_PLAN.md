@@ -39,6 +39,8 @@ npx playwright test --grep "@flags" --grep-invert "@negative"
 | AUTH-08 | Session | Expiration: user 24 h, admin 1 h | `@auth` `@security` |
 | AUTH-09 | Login rate limit | Throttled after repeated failed attempts | `@auth` `@negative` `@security` |
 | AUTH-10 | Register (happy path, unique email) | Fill form with unique email, display name, password; submit; "Registration successful!" notification visible; redirect to `/login.html` | `@auth` `@smoke` `@ui` `@registration` |
+| AUTH-11 | Login (negative UI cases) | Invalid credentials show "Invalid credentials"; malformed email shows "Please enter a valid email address"; empty required fields remain on the login page and fail browser validation | `@auth` `@negative` `@ui` |
+| AUTH-12 | Register (invalid email and short password) | Malformed email and password shorter than 3 characters fail browser validation; submission shows "Please enter a valid email address" | `@auth` `@negative` `@ui` `@registration` |
 
 ## Farm
 

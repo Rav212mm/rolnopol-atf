@@ -25,6 +25,30 @@ test("#sym:AUTH-10 @auth @smoke @ui @registration register with unique email and
   await expect(page).toHaveURL(/\/login\.html$/);
 });
 
+test("#sym:AUTH-12 @auth @negative @ui @registration reject malformed email and short password", async ({
+  page,
+}) => {
+  // Arrange
+  const registerPage = new RegisterPage(page);
+  await registerPage.goto();
+
+  // Act
+  await registerPage.register("niepoprawny-email", "x");
+
+  // Assert
+  expect(
+    await registerPage.emailInput.evaluate(
+      (input) => input instanceof HTMLInputElement && input.checkValidity(),
+    ),
+  ).toBe(false);
+  expect(
+    await registerPage.passwordInput.evaluate(
+      (input) => input instanceof HTMLInputElement && input.checkValidity(),
+    ),
+  ).toBe(false);
+  await expect(registerPage.emailErrorAlert).toBeVisible();
+});
+
 test("#sym:AUTH-02 @auth @smoke @ui login page is visible and loaded", async ({
   page,
 }) => {
