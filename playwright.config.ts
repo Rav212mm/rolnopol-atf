@@ -1,6 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Single source of truth: the same host/port is used by server.js and the tests.
 const host = process.env.HOST ?? 'localhost';
 const port = Number(process.env.PORT ?? 3000);
 const baseURL = process.env.BASE_URL ?? `http://${host}:${port}`;

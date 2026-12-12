@@ -1,6 +1,5 @@
 /**
- * Page URLs for the application.
- * Centralized management of all page routes for better maintainability.
+ * Centralized page routes for the application.
  */
 export const PAGE_URLS = {
   HOME: "/",
@@ -11,7 +10,4 @@ export const PAGE_URLS = {
   ALERTS: "/alerts.html",
 } as const;
 
-/**
- * Type representing all available page URLs.
- */
 export type PageUrl = (typeof PAGE_URLS)[keyof typeof PAGE_URLS];

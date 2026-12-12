@@ -1,8 +1,4 @@
-import { expect, test } from "@playwright/test";
-
-// Smoke tests for the documentation pages served by the real app on :3000.
-// The local testing site (server.js) does not serve these routes, so the
-// tests are skipped unless the app is reachable.
+import { expect, test, type Page } from "@playwright/test";
 
 const docsPages = [
   {
@@ -10,23 +6,23 @@ const docsPages = [
     symId: "DOC-01",
     name: "docs page",
     title: "Documentation - Rolnopol",
-    // docs.html renders its own H1 heading.
-    heading: page => page.getByRole("heading", { level: 1 }).first(),
+    heading: (page: Page) => page.getByRole("heading", { level: 1 }).first(),
   },
   {
     path: "/swagger.html",
     symId: "DOC-02",
     name: "swagger page",
     title: "Rolnopol - Swagger",
-    // swagger.html embeds Swagger UI in an iframe instead of an H1.
-    heading: page => page.locator("#swagger-frame"),
+    // Swagger UI is embedded in an iframe, not an H1.
+    heading: (page: Page) => page.locator("#swagger-frame"),
   },
 ] as const;
 
 for (const { path, symId, name, title, heading } of docsPages) {
-  test(`#${symId} @docs @smoke @ui ${name} is served without console errors`, async ({
+  test(`#sym:${symId} @docs @smoke @ui ${name} is served without console errors`, async ({
     page,
   }) => {
+    // Arrange
     const consoleErrors: string[] = [];
     page.on("console", (message) => {
       if (message.type() === "error") {
@@ -34,15 +30,16 @@ for (const { path, symId, name, title, heading } of docsPages) {
       }
     });
 
+    // Act
     const response = await page.goto(path);
 
-    // The local testing site (server.js) does not serve these routes; skip
-    // instead of failing when it is the app under test.
+    // Skip if local testing site doesn't serve these routes.
     test.skip(
       response?.status() === 404,
       `${path} is not served by the local testing site (server.js); run against the real app`,
     );
 
+    // Assert
     expect(
       response?.status(),
       `the ${name} must be served`,

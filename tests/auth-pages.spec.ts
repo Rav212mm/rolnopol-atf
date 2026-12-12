@@ -40,9 +40,7 @@ test("#sym:AUTH-02 @auth @smoke @ui login page is visible and loaded", async ({
     "the login page must be served",
   ).toBe(200);
   await expect(page).toHaveTitle("Login - Rolnopol");
-  await expect(
-    page.getByRole("heading", { name: "Login to Your User Account" }),
-  ).toBeVisible();
+  await expect(loginPage.heading).toBeVisible();
 
   await expect(loginPage.container).toBeVisible();
   await expect(loginPage.form).toBeVisible();
@@ -77,9 +75,7 @@ test("#sym:AUTH-01 @auth @smoke @ui register page is visible and loaded", async 
     "the register page must be served",
   ).toBe(200);
   await expect(page).toHaveTitle("Register - Rolnopol");
-  await expect(
-    page.getByRole("heading", { name: "Create Your User Account" }),
-  ).toBeVisible();
+  await expect(registerPage.heading).toBeVisible();
 
   await expect(registerPage.container).toBeVisible();
   await expect(registerPage.form).toBeVisible();

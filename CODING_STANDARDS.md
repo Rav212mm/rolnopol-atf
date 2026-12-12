@@ -37,3 +37,21 @@ class RegisterPage {
 await registerPage.register(email, password);
 await expect(registerPage.successBanner).toBeVisible();
 ```
+
+## Comments
+
+- Explain **why**, not **what**.
+- Use concise JSDoc on classes and public methods to state intent or context.
+- No stale TODOs or commented-out code.
+
+## Test Structure
+
+- Follow **Arrange-Act-Assert** with `// Arrange`, `// Act`, `// Assert` comments.
+- One logical action per test; all assertions grouped at the end.
+
+## Test Plan Traceability
+
+- Every test carries a `#sym:<ID>` tag matching its row in `TEST_PLAN.md`.
+- Use only tags defined in the plan's **Tags** section.
+- Tests outside the plan may omit `#sym:` but must still have module/type tags.
+- Keep test and plan row in sync when scope changes.
