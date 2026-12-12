@@ -1,3 +1,7 @@
+/**
+ * Minimal static server for the local testing site.
+ * Serves a small set of stub pages so Playwright tests can run without the real app.
+ */
 const http = require('http');
 
 const host = process.env.HOST ?? 'localhost';
@@ -23,7 +27,6 @@ const pages = {
 };
 
 const server = http.createServer((request, response) => {
-  // Ignore query string / hash so "/?x=1" still serves the test page.
   const pathname = (request.url ?? '/').split('?')[0].split('#')[0];
 
   const html = pages[pathname];

@@ -1,8 +1,12 @@
 import { expect, test } from "@playwright/test";
 
 test("@smoke @ui loads the local testing site", async ({ page }) => {
+  // Arrange
+
+  // Act
   const response = await page.goto("/");
 
+  // Assert
   expect(
     response?.status(),
     "the test site must answer on the configured baseURL",
