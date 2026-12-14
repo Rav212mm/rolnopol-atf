@@ -1,6 +1,23 @@
 # rolnopol-atf
 
 Playwright end-to-end test suite for the local “Rolnopol ATF” testing site.
+The current tests cover the home page, login and registration UI, negative
+authentication cases, and documentation pages. The local server provides only
+stub home, login, and registration pages; it does not implement the full
+application or authentication flows. Documentation page tests skip routes the
+local server does not serve. The broader intended coverage is described in the
+[test plan](./TEST_PLAN.md).
+
+## Repository structure
+
+- [`src/pages/`](./src/pages/) — Page Objects with locators and interactions.
+- [`tests/`](./tests/) — Playwright test specifications.
+- [`server.js`](./server.js) — minimal local server for the stub pages.
+- [`playwright.config.ts`](./playwright.config.ts) — test, browser, base URL,
+  reporting, and web server configuration.
+
+See [CODING_STANDARDS.md](./CODING_STANDARDS.md) for contribution conventions
+and [TEST_PLAN.md](./TEST_PLAN.md) for planned scenarios and test tags.
 
 ## Requirements
 
@@ -43,3 +60,12 @@ Example — run everything on another port:
 ```bash
 PORT=3200 npm test
 ```
+
+## Troubleshooting
+
+- **Port already in use:** Stop the process using the port or choose another
+  one, for example `PORT=3200 npm test` (or `PORT=3200 npm start` for the
+  manual server). Outside CI, Playwright reuses a server already responding at
+  the configured URL, so make sure it is the intended site.
+- **Missing browser executable:** After installing dependencies, run
+  `npx playwright install chromium` and retry the tests.
