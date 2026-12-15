@@ -1,0 +1,44 @@
+name: Validate commit messages
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  conventional-commits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate PR title and commit subjects
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+
+          pattern='^[a-z][a-z0-9-]*(\([[:alnum:]./_-]+\))?!?: .+$'
+
+          validate_subject() {
+            local label="$1"
+            local subject="$2"
+
+            if [[ ${#subject} -gt 72 || ! "$subject" =~ $pattern || "$subject" == *. ]]; then
+              printf 'Invalid %s (expected Conventional Commit, max 72 characters, no trailing period): %s\n' "$label" "$subject" >&2
+              return 1
+            fi
+          }
+
+          validate_subject "PR title" "$PR_TITLE"
+
+          subjects="$(git log --format=%s "$BASE_SHA..$HEAD_SHA")"
+          while IFS= read -r subject; do
+            [[ -z "$subject" ]] && continue
+            validate_subject "commit subject" "$subject"
+          done <<< "$subjects"
