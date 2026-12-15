@@ -37,7 +37,7 @@ jobs:
 
           validate_subject "PR title" "$PR_TITLE"
 
-          subjects="$(git log --format=%s "$BASE_SHA..$HEAD_SHA")"
+          subjects="$(git log --no-merges --format=%s "$BASE_SHA..$HEAD_SHA")"
           while IFS= read -r subject; do
             [[ -z "$subject" ]] && continue
             validate_subject "commit subject" "$subject"
