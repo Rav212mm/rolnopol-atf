@@ -3,7 +3,7 @@ name: Tests
 on:
   push:
     branches:
-      - feature/github-actions
+      - playwright-e2e-tests
 
 permissions: {}
 
