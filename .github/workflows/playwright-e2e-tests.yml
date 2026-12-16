@@ -5,7 +5,8 @@ on:
     branches:
       - playwright-e2e-tests
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   test:
