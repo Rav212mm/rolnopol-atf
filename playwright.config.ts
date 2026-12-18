@@ -12,7 +12,7 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
   reporter: [['html', { open: 'never' }]],
-  webServer: {
+  webServer: process.env.SKIP_WEB_SERVER === 'true' ? undefined : {
     command: 'node server.js',
     url: baseURL,
     env: { HOST: host, PORT: String(port) },

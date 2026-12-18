@@ -54,11 +54,18 @@ configured in one place and shared by the server and the tests:
 | `HOST`      | `localhost`            | `server.js`, `playwright`      |
 | `PORT`      | `3000`                 | `server.js`, `playwright`      |
 | `BASE_URL`  | `http://$HOST:$PORT`   | `playwright` (`use.baseURL`)   |
+| `SKIP_WEB_SERVER` | unset            | Set to `true` to use an external server without starting `server.js` |
 
 Example — run everything on another port:
 
 ```bash
 PORT=3200 npm test
+```
+
+For an external application, ensure it is ready before running the tests:
+
+```bash
+BASE_URL=http://localhost:3000 SKIP_WEB_SERVER=true npm test
 ```
 
 ## Troubleshooting
