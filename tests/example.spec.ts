@@ -16,4 +16,12 @@ test("@smoke @ui loads the local testing site", async ({ page }) => {
   const title = page.locator("#home-legacy-header .main-title");
   await expect(title).toBeVisible();
   await expect(title).toHaveText("Rolnopol");
+  await expect(
+    page.getByRole("heading", { name: "Zarządzaj gospodarstwem z jednego miejsca." }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: "Załóż konto" })).toHaveAttribute(
+    "href",
+    "/register.html",
+  );
+  await expect(page.getByRole("heading", { name: "Mniej rozproszonych notatek. Więcej kontroli." })).toBeVisible();
 });
