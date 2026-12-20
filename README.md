@@ -2,11 +2,11 @@
 
 Playwright end-to-end test suite for the local “Rolnopol ATF” testing site.
 The current tests cover the home page, login and registration UI, negative
-authentication cases, and documentation pages. The local server provides only
-stub home, login, and registration pages; it does not implement the full
-application or authentication flows. Documentation page tests skip routes the
-local server does not serve. The broader intended coverage is described in the
-[test plan](./TEST_PLAN.md).
+authentication cases, and documentation pages. The local server provides a
+static home-page preview and stub login and registration pages; it does not
+implement the full application or authentication flows. Documentation page
+tests skip routes the local server does not serve. The broader intended
+coverage is described in the [test plan](./TEST_PLAN.md).
 
 ## Repository structure
 
